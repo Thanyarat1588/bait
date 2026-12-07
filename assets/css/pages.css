@@ -845,3 +845,19 @@ a.partner-tile:hover { border-color: var(--secondary); background: var(--surface
   .alumni-hero { background: none; border: 0; }
   .alumni-sec { break-inside: avoid; }
 }
+
+/* ===== PRIVACY: cookie table. Phones show each row as a small card (name on top, the other columns labelled); a table from 768px ===== */
+.privacy-notice table { width: 100%; border-collapse: collapse; }
+.privacy-notice thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.privacy-notice tr { display: block; margin-bottom: 12px; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); }
+.privacy-notice table td { display: block; border: 0; padding: 8px 14px; }
+.privacy-notice table td:first-child { background: var(--surface-soft); font-weight: 600; }
+.privacy-notice table td + td::before { content: attr(data-label); display: block; font-size: .8rem; color: var(--ink-soft); }
+.privacy-notice code { white-space: nowrap; }
+@media (min-width: 768px) {
+  .privacy-notice thead { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; display: table-header-group; }
+  .privacy-notice tr { display: table-row; margin: 0; border: 0; border-radius: 0; background: none; }
+  .privacy-notice table td { display: table-cell; border: 1px solid var(--border); padding: .5rem .75rem; }
+  .privacy-notice table td:first-child { background: none; font-weight: 400; white-space: nowrap; }
+  .privacy-notice table td + td::before { content: none; }
+}

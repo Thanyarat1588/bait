@@ -38,7 +38,7 @@ $keepText = $days > 0
 
 if ($en) {
     $updated  = 'Effective from 20 October 2026';
-    $intro    = 'The Faculty of Business Administration and Information Technology, Rajamangala University of Technology Suvarnabhumi ("the faculty"), respects the privacy of everyone who visits this website. This notice explains what the website records, why, and the rights you have under the Personal Data Protection Act B.E. 2562 (2019) ("PDPA").';
+    $intro    = 'The Faculty of Business Administration and Information Technology, Rajamangala University of Technology Suvarnabhumi respects the privacy of everyone who visits this website. This notice explains what the website records, why, and the rights you have under the Personal Data Protection Act B.E. 2562 (2019) (PDPA).';
     $sections = [
         ['Who is responsible for the data',
          '<p>The faculty is the data controller for the data recorded by this website. Contact details are in section 9.</p>'],
@@ -47,7 +47,7 @@ if ($en) {
           <ul><li>the address and title of the page opened (including any search words that are part of the address);</li>
           <li>the date and time;</li>
           <li>the IP address of the device;</li>
-          <li>the browser and device information the browser sends (the "user agent");</li>
+          <li>the browser and device information the browser sends (user agent);</li>
           <li>when you arrive by clicking a link on another website: the address of that page (without its query part), so the faculty can see which websites link to it.</li></ul>
           <p>The website does not record your name, e-mail address, telephone number or location, and it has no forms that collect them. Visits by search engines and other automated programs are not recorded.</p>'],
         ['Why, and on what legal basis',
@@ -55,7 +55,7 @@ if ($en) {
           <li>to keep the website secure and to investigate misuse or attacks.</li></ul>
           <p>The legal basis is the faculty\'s public task as a public educational institution and its legitimate interest in running a secure, useful website (PDPA section 24 (4) and (5)). The data is not used for advertising, profiling or any automated decision about you.</p>'],
         ['How long it is kept',
-         '<p>Visit records are kept for ' . $keepText . ' and are then deleted automatically. Only totals (for example "visitors this month") are shown, and only to the faculty\'s website administrators; the public footer shows totals with no individual information.</p>'],
+         '<p>Visit records are kept for ' . $keepText . ' and are then deleted automatically. Only totals are shown, and only to the faculty\'s website administrators; the public footer shows totals with no individual information.</p>'],
         ['Cookies and browser storage',
          '<p>The website uses only what it needs to work, so it does not ask for cookie consent. There are no advertising or cross-site tracking cookies.</p>
           <table><thead><tr><th>Name</th><th>What it is for</th><th>How long</th></tr></thead><tbody>
@@ -80,7 +80,7 @@ if ($en) {
     ];
 } else {
     $updated  = 'มีผลตั้งแต่วันที่ 20 ตุลาคม 2569';
-    $intro    = 'คณะบริหารธุรกิจและเทคโนโลยีสารสนเทศ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ ("คณะ") เคารพความเป็นส่วนตัวของผู้เข้าชมเว็บไซต์ทุกท่าน ประกาศนี้อธิบายว่าเว็บไซต์บันทึกข้อมูลอะไร เพื่ออะไร และท่านมีสิทธิอะไรบ้างตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ("PDPA")';
+    $intro    = 'คณะบริหารธุรกิจและเทคโนโลยีสารสนเทศ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ เคารพความเป็นส่วนตัวของผู้เข้าชมเว็บไซต์ทุกท่าน ประกาศนี้อธิบายว่าเว็บไซต์บันทึกข้อมูลอะไร เพื่ออะไร และท่านมีสิทธิอะไรบ้างตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)';
     $sections = [
         ['ผู้ควบคุมข้อมูลส่วนบุคคล',
          '<p>คณะเป็นผู้ควบคุมข้อมูลส่วนบุคคลที่เว็บไซต์นี้บันทึก ช่องทางติดต่ออยู่ในข้อ 9</p>'],
@@ -97,7 +97,7 @@ if ($en) {
           <li>เพื่อดูแลความปลอดภัยของเว็บไซต์ และตรวจสอบการใช้งานที่ผิดปกติหรือการโจมตี</li></ul>
           <p>อาศัยฐานการปฏิบัติภารกิจเพื่อประโยชน์สาธารณะในฐานะสถาบันการศึกษาของรัฐ และฐานประโยชน์โดยชอบด้วยกฎหมายในการดูแลเว็บไซต์ให้ปลอดภัยและเป็นประโยชน์ (มาตรา 24 (4) และ (5)) ข้อมูลไม่ถูกนำไปใช้เพื่อการโฆษณา การวิเคราะห์พฤติกรรมรายบุคคล หรือการตัดสินใจอัตโนมัติใด ๆ เกี่ยวกับท่าน</p>'],
         ['ระยะเวลาการเก็บรักษา',
-         '<p>ข้อมูลการเข้าชมเก็บไว้ ' . $keepText . ' แล้วระบบจะลบออกโดยอัตโนมัติ ข้อมูลแสดงผลเป็นยอดรวมเท่านั้น (เช่น "ผู้เข้าชมเดือนนี้") และให้เฉพาะผู้ดูแลเว็บไซต์ของคณะดู ส่วนท้ายเว็บไซต์แสดงเพียงยอดรวมโดยไม่มีข้อมูลรายบุคคล</p>'],
+         '<p>ข้อมูลการเข้าชมเก็บไว้ ' . $keepText . ' แล้วระบบจะลบออกโดยอัตโนมัติ ข้อมูลแสดงผลเป็นยอดรวมเท่านั้น และให้เฉพาะผู้ดูแลเว็บไซต์ของคณะดู ส่วนท้ายเว็บไซต์แสดงเพียงยอดรวมโดยไม่มีข้อมูลรายบุคคล</p>'],
         ['คุกกี้และพื้นที่จัดเก็บในเบราว์เซอร์',
          '<p>เว็บไซต์ใช้เฉพาะคุกกี้ที่จำเป็นต่อการทำงาน จึงไม่มีการขอความยินยอมคุกกี้ และไม่มีคุกกี้โฆษณาหรือคุกกี้ติดตามข้ามเว็บไซต์</p>
           <table><thead><tr><th>ชื่อ</th><th>ใช้เพื่อ</th><th>ระยะเวลา</th></tr></thead><tbody>
@@ -121,6 +121,19 @@ if ($en) {
          '<p>หากเว็บไซต์เริ่มบันทึกข้อมูลอื่นเพิ่มเติม จะปรับปรุงหน้านี้ก่อนเสมอ วันที่ด้านบนแสดงวันที่แก้ไขล่าสุด</p>'],
     ];
 }
+
+// Gives each table cell its column heading (data-label) so phones can show a row as a small card: Name, then the other columns labelled
+function privacyTableLabels(string $html): string {
+    return preg_replace_callback('~<table>.*?</table>~s', function ($m) {
+        preg_match_all('~<th>(.*?)</th>~s', $m[0], $th);
+        return preg_replace_callback('~<tr>(.*?)</tr>~s', function ($r) use ($th) {
+            $i = 0;
+            return preg_replace_callback('~<td>~', function () use (&$i, $th) {
+                return '<td data-label="' . e(strip_tags($th[1][$i++] ?? '')) . '">';
+            }, $r[0]);
+        }, $m[0]);
+    }, $html);
+}
 ?>
 
 <section class="page-hero">
@@ -136,7 +149,7 @@ if ($en) {
     <p><?= e($intro) ?></p>
     <?php foreach ($sections as $i => [$heading, $html]): ?>
     <h2><?= ($i + 1) . '. ' . e($heading) ?></h2>
-    <?= $html ?>
+    <?= privacyTableLabels($html) ?>
     <?php endforeach; ?>
   </article>
 </div>
