@@ -540,6 +540,31 @@ function breadcrumb(array $items): string {
     return implode('', $out);
 }
 
+/**
+ * Phone stand-in for a long row of .tab-pills (shown below 768px, the pills from there up — see .tab-dropdown in
+ * components.css). A <details> list of plain links drawn inside the page: a native <select> opens the device's own
+ * picker, which on a desktop browser in phone view popped out wider than the page. Works without JS; filters.js only
+ * adds closing on Esc / a tap outside.
+ * @param string $label  what is being chosen (e.g. "หมวดหมู่"), above the button
+ * @param array  $items  [['label' => string, 'url' => string, 'active' => bool], ...] (labels already translated)
+ */
+function tabDropdown(string $label, array $items, string $extraStyle = ''): string {
+    if (!$items) return '';
+    $current = $items[0]['label'];
+    foreach ($items as $it) if (!empty($it['active'])) { $current = $it['label']; break; }
+    $out = '<div class="tab-dropdown"' . ($extraStyle !== '' ? ' style="' . e($extraStyle) . '"' : '') . '>'
+         . '<span class="field-label" aria-hidden="true">' . e($label) . '</span>'
+         . '<details class="tab-dropdown__menu"><summary class="tab-dropdown__toggle">'
+         . '<span class="visually-hidden">' . e($label) . ': </span><span class="tab-dropdown__current">' . e($current) . '</span>'
+         . icon('chevron-down', 'icon-sm') . '</summary><ul class="tab-dropdown__list">';
+    foreach ($items as $it) {
+        $on = !empty($it['active']);
+        $out .= '<li><a href="' . e($it['url']) . '" class="tab-dropdown__item' . ($on ? ' is-active' : '') . '"' . ($on ? ' aria-current="true"' : '') . '>'
+              . '<span>' . e($it['label']) . '</span>' . ($on ? icon('check', 'icon-sm') : '') . '</a></li>';
+    }
+    return $out . '</ul></details></div>';
+}
+
 /** Pagination nav. Expects the array shape returned by helpers.php paginate(). */
 function paginationNav(array $pager): string {
     if ($pager['total_pages'] <= 1) return '';

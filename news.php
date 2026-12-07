@@ -145,8 +145,19 @@ $breadcrumbItems = [
       </div>
       <?php endif; ?>
 
-      <div class="tab-pills" style="margin-bottom:24px">
-        <?php $keep = array_filter(['search' => $search, 'tag' => $tagFilter, 'sdg' => $sdgFilter ?: ''], fn($v) => $v !== ''); ?>
+      <?php $keep = array_filter(['search' => $search, 'tag' => $tagFilter, 'sdg' => $sdgFilter ?: ''], fn($v) => $v !== ''); ?>
+      <!-- phones: the categories as one dropdown (the pills below take over from 768px) -->
+      <?php
+      $ddItems = [['label' => $t('ทั้งหมด') . ' (' . number_format(array_sum($pillCounts)) . ')', 'url' => '?' . http_build_query($keep + ['lang' => $lang]), 'active' => !$catId]];
+      foreach ($categories as $cat) $ddItems[] = [
+          'label'  => $t($cat['category_name']) . ' (' . number_format($pillCounts[(int)$cat['category_id']] ?? 0) . ')',
+          'url'    => '?' . http_build_query(['cat' => (int)$cat['category_id']] + $keep + ['lang' => $lang]),
+          'active' => $catId == $cat['category_id'],
+      ];
+      echo tabDropdown($t('หมวดหมู่'), $ddItems);
+      ?>
+
+      <div class="tab-pills tab-pills--collapse" style="margin-bottom:24px">
         <a href="?<?= e(http_build_query($keep + ['lang' => $lang])) ?>" class="tab-pill <?= !$catId ? 'is-active' : '' ?>">
           <?= $t('ทั้งหมด') ?> (<?= number_format(array_sum($pillCounts)) ?>)
         </a>
@@ -206,7 +217,7 @@ $breadcrumbItems = [
       </div>
       <?php endif; ?>
 
-      <div class="sidebar-card">
+      <div class="sidebar-card sidebar-card--desktop">
         <h4><?= icon('tag') ?> <?= $t('หมวดหมู่') ?></h4>
         <?php foreach ($categories as $cat): ?>
         <a href="?cat=<?= (int)$cat['category_id'] ?>&lang=<?= e($lang) ?>" class="side-list-item" style="text-decoration:none;align-items:center;justify-content:space-between">

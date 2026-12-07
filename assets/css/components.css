@@ -80,6 +80,13 @@
 .brand { display: flex; align-items: center; color: var(--ink); flex-shrink: 0; min-width: 0; }
 .brand:hover { text-decoration: none; }
 .brand img { height: 48px; width: auto; max-width: 100%; }
+/* the smallest phones (320px, iPhone SE 1st gen): logo + search + menu buttons were 16px wider than the screen, so every
+   page could be swiped sideways — here the logo gives way and scales down instead */
+@media (max-width: 359.98px) {
+  .navbar .container { gap: 12px; }
+  .brand { flex-shrink: 1; }
+  .brand img { height: auto; max-height: 48px; }
+}
 .brand-name { font-weight: 800; color: var(--primary); font-size: 1.1rem; line-height: 1.1; }
 .brand-sub { font-size: .72rem; color: var(--ink-faint); }
 
@@ -935,6 +942,13 @@ a.tag-chip:hover .badge-soft { background: rgba(255,255,255,.25); color: #fff; }
 .filter-label { font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 6px; font-size: .88rem; }
 .filter-bar select.field-select { width: auto; min-width: 160px; padding: 8px 12px; font-size: .86rem; }
 .filter-count { margin-left: auto; font-size: .82rem; color: var(--ink-soft); }
+/* Phones: "กรอง:" on its own line, then the selects two to a row at equal width — each select sized to its own text
+   left them ragged, one per row (programs.php / tuition.php: ~300px of filters before the first programme). */
+@media (max-width: 767.98px) {
+  .filter-bar { gap: 10px; padding: 14px; }
+  .filter-bar .filter-label { flex: 1 1 100%; }
+  .filter-bar select.field-select { flex: 1 1 calc(50% - 5px); width: auto; min-width: 0; text-overflow: ellipsis; }
+}
 
 .tab-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .tab-pill {
@@ -948,6 +962,47 @@ a.tag-chip:hover .badge-soft { background: rgba(255,255,255,.25); color: #fff; }
    distinct accent so the two independent filter groups read as separate. */
 .tab-pill-alt:hover { border-color: var(--accent); color: var(--accent-ink); }
 .tab-pill-alt.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* A long row of pills becomes one dropdown on phones (.tab-pills--collapse + .tab-select side by side in the markup):
+   a dozen wrapped pills filled a whole phone screen before the first news card. From 768px the pills come back. */
+.tab-dropdown { margin-bottom: 24px; }
+.tab-dropdown__menu { position: relative; }
+.tab-dropdown__toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px;
+  padding: 10px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface);
+  color: var(--ink); font-weight: 600; cursor: pointer; list-style: none;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+.tab-dropdown__toggle::-webkit-details-marker { display: none; }
+.tab-dropdown__toggle:hover { border-color: var(--secondary); }
+.tab-dropdown__toggle .icon { flex-shrink: 0; color: var(--ink-soft); transition: transform var(--dur-base) var(--ease-standard); }
+.tab-dropdown__menu[open] > .tab-dropdown__toggle { border-color: var(--secondary); }
+.tab-dropdown__menu[open] > .tab-dropdown__toggle .icon { transform: rotate(180deg); }
+.tab-dropdown__current { min-width: 0; overflow-wrap: anywhere; }
+.tab-dropdown__list {
+  position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; right: 0; margin: 0; padding: 6px; list-style: none;
+  max-height: min(60vh, 420px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+}
+.tab-dropdown__item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px;
+  padding: 10px 12px; border-radius: var(--radius-sm); color: var(--ink);
+}
+.tab-dropdown__item:hover { background: var(--surface-soft); color: var(--primary); text-decoration: none; }
+.tab-dropdown__item.is-active { background: var(--surface-soft); color: var(--primary); font-weight: 700; }
+.tab-dropdown__item .icon { flex-shrink: 0; }
+.tab-pills--collapse { display: none; }
+/* a sidebar block that only repeats a .tab-dropdown above (news.php's category list): left out on phones, where the
+   sidebar sits under the list and would add a second copy of every category */
+.sidebar-card--desktop { display: none; }
+@media (min-width: 768px) {
+  .tab-dropdown { display: none; }
+  .tab-pills--collapse { display: flex; }
+  .sidebar-card--desktop { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-dropdown__toggle .icon { transition: none; }
+}
 
 /* =====================================================================
    PAGINATION
@@ -1143,8 +1198,11 @@ a.tag-chip:hover .badge-soft { background: rgba(255,255,255,.25); color: #fff; }
 /* =====================================================================
    TWO-COLUMN CONTENT + SIDEBAR LAYOUT
    ===================================================================== */
-.layout-with-sidebar { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
-@media (min-width: 1024px) { .layout-with-sidebar { grid-template-columns: 2fr 1fr; } }
+/* minmax(0, …), not a bare 1fr: a bare fr track is at least as wide as its widest unbreakable content, so one wide thing
+   (program-detail.php's fee table, min-width 460px, in the sidebar) stretched the whole page past a 375px phone screen
+   and the visitor could swipe the page sideways. Now the track keeps to the screen and the table scrolls in its own box. */
+.layout-with-sidebar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (min-width: 1024px) { .layout-with-sidebar { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
 /* page numbers under a list (news, articles): on a phone they follow the list, before the sidebar; beside a sidebar they
    get a row of their own under the list, so the sidebar ends level with the last row of cards */
 .layout-with-sidebar:has(> .layout-with-sidebar__foot) > aside { order: 2; }

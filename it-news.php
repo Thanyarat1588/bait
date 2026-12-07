@@ -56,7 +56,14 @@ $breadcrumbItems = [
 
   <div id="itxArchive" data-itnews-live><?php /* swapped for a fresh copy when a background read adds headlines */ ?>
   <?php if ($tags): ?>
-  <div class="tab-pills" style="margin:16px 0 8px">
+  <!-- phones: the topics as one dropdown (the pills below take over from 768px) -->
+  <?php
+  $ddItems = [['label' => $t('ทั้งหมด') . ' (' . array_sum($tags) . ')', 'url' => '?lang=' . $lang, 'active' => $tag === '']];
+  foreach ($tags as $tg => $c) $ddItems[] = ['label' => ($lang === 'en' ? translateFixed($tg, 'en') : $tg) . ' (' . (int)$c . ')', 'url' => '?' . http_build_query(['tag' => $tg, 'lang' => $lang]), 'active' => $tag === $tg];
+  echo tabDropdown($t('หมวดหมู่'), $ddItems, 'margin:16px 0');
+  ?>
+
+  <div class="tab-pills tab-pills--collapse" style="margin:16px 0 8px">
     <a href="?lang=<?= e($lang) ?>" class="tab-pill <?= $tag === '' ? 'is-active' : '' ?>"><?= $t('ทั้งหมด') ?> (<?= array_sum($tags) ?>)</a>
     <?php foreach ($tags as $tg => $c): ?>
     <a href="?<?= e(http_build_query(['tag' => $tg, 'lang' => $lang])) ?>" class="tab-pill <?= $tag === $tg ? 'is-active' : '' ?>"><?= e($lang === 'en' ? translateFixed($tg, 'en') : $tg) ?> (<?= (int)$c ?>)</a>

@@ -175,6 +175,9 @@ a.partner-tile:hover { border-color: var(--secondary); background: var(--surface
    max-height crop — object-fit:contain is just a safety net for the rare
    case getimagesize() couldn't read the file and no inline ratio was set. */
 .campus-hero-img { width: 100%; aspect-ratio: 16/9; object-fit: contain; border-radius: var(--radius-xl); background: var(--surface-soft); }
+/* programme cover (program-detail.php): the picture at its own shape, edge to edge — the 16:9 frame above left pale
+   blue bands beside a poster that is not 16:9 */
+.campus-hero-img.program-cover { aspect-ratio: auto; height: auto; object-fit: initial; background: none; }
 .campus-hero-fallback { height: 260px; border-radius: var(--radius-xl); background: var(--primary); color: var(--primary-ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
 .contact-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .contact-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; overflow-wrap: anywhere; padding: 7px 14px; border-radius: var(--radius-full); border: 1px solid var(--border); font-size: .8rem; color: var(--ink); transition: background var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard); }
@@ -376,6 +379,12 @@ a.partner-tile:hover { border-color: var(--secondary); background: var(--surface
 
 /* the faculty logo above the about text: keep its proportions whatever the column width (max-height alone could stretch it on iOS) */
 .about-logo { display: block; width: auto; height: auto; max-width: 100%; max-height: 110px; object-fit: contain; }
+/* about.php intro: logo, faculty name and university centred while the page is one column (phones, tablets); the
+   paragraph under them stays left-aligned for reading. Beside the stats (from 1024px) it all lines up left again. */
+@media (max-width: 1023.98px) {
+  .about-intro-head { text-align: center; }
+  .about-intro-head .about-logo { margin-inline: auto; }
+}
 
 /* ── Tuition fees (tuition.php) ── mobile first: each programme is a card; from 1200px (8 columns need the room) a table with a full grid ── */
 .tu-levels { margin-bottom: 16px; }
@@ -557,6 +566,22 @@ a.partner-tile:hover { border-color: var(--secondary); background: var(--surface
 .tu-mini th, .tu-mini td { border: 1px solid #C9D3E3; padding: 8px 10px; text-align: left; vertical-align: top; }
 .tu-mini thead th { background: #E3EDF9; color: var(--primary); font-weight: 700; }
 .tu-mini small { color: var(--ink-soft); }
+/* Phones: the four columns did not fit (the table needs 460px), so each study mode becomes its own bordered block —
+   the mode on a tinted strip, then one "column name ... figure" line per fee (names from data-label). */
+@media (max-width: 599.98px) {
+  .tu-mini { min-width: 0; }
+  /* not the visually-hidden trick: the header cells kept their table width (~500px) and still widened the page on some
+     phones; each figure carries its column name itself (data-label) */
+  .tu-mini thead { display: none; }
+  .tu-mini, .tu-mini tbody, .tu-mini tr, .tu-mini td { display: block; }
+  .tu-mini tr { border: 1px solid #C9D3E3; border-radius: var(--radius-sm); overflow: hidden; }
+  .tu-mini tr + tr { margin-top: 12px; }
+  .tu-mini td { border: 0; border-top: 1px solid #C9D3E3; }
+  .tu-mini td.tu-mini-mode { border-top: 0; background: #E3EDF9; }
+  .tu-mini td[data-label] { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .tu-mini td[data-label]::before { content: attr(data-label); color: var(--ink-soft); font-weight: 600; flex: 0 1 auto; }
+  .tu-mini td[data-label] > * { text-align: right; }
+}
 /* =====================================================================
    ข่าวไอทีวันนี้ — site theme (white cards, primary blue, soft tag).
    news.php: navy sliding card (.itx); it-news.php: card grid (.itx-grid), 1 / 2 / 3 columns.

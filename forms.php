@@ -122,7 +122,14 @@ if ($catId && $category) {
   </a>
 
   <?php if (count($categories) > 1): ?>
-  <div class="tab-pills" style="margin-bottom:24px">
+  <!-- phones: the categories as one dropdown (the pills below take over from 768px) -->
+  <?= tabDropdown($t('หมวดหมู่'), array_map(fn($c) => [
+      'label'  => $t($c['category_name']),
+      'url'    => '?' . http_build_query(['audience' => $audience, 'cat' => (int)$c['category_id'], 'lang' => $lang]),
+      'active' => (int)$c['category_id'] === $catId,
+  ], $categories)) ?>
+
+  <div class="tab-pills tab-pills--collapse" style="margin-bottom:24px">
     <?php foreach ($categories as $c): ?>
     <a href="?audience=<?= e($audience) ?>&cat=<?= (int)$c['category_id'] ?>&lang=<?= e($lang) ?>" class="tab-pill <?= (int)$c['category_id'] === $catId ? 'is-active' : '' ?>">
       <?= e($t($c['category_name'])) ?>

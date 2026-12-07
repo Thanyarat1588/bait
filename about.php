@@ -287,6 +287,7 @@ $breadcrumbItems = [
 <section class="section">
   <div class="container about-split">
     <div class="reveal">
+      <div class="about-intro-head">
       <?php if (!empty($faculty['logo'])): ?>
       <img src="<?= UPLOAD_URL . '/' . e($faculty['logo']) ?>" class="about-logo" alt="BA&amp;IT Logo"<?= imgSizeAttrs($faculty['logo']) ?> decoding="async" style="max-height:110px;margin-bottom:24px">
       <?php endif; ?>
@@ -296,6 +297,7 @@ $breadcrumbItems = [
       <p class="text-muted" style="margin-bottom:20px">
         <?= $lang === 'en' ? 'Rajamangala University of Technology Suvarnabhumi' : 'มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ' ?>
       </p>
+      </div>
       <?php if (!empty($faculty['about'])): ?>
       <?php
       // Content saved from a rich-text editor carries literal entities like

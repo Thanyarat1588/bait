@@ -135,18 +135,23 @@ $feeRows = tuitionShownRows([['program_id' => $programId, 'level_id' => (int)$pr
 if ($feeRows) {
     $en = $lang === 'en';
     $money = fn($v) => ($v === null || $v === '') ? '-' : number_format((int)$v);
-    $feeHtml = '<div class="tu-mini-wrap"><table class="tu-mini"><thead><tr><th scope="col">' . ($en ? 'Study mode' : 'รูปแบบการจัดการศึกษา') . '</th><th scope="col">' . ($en ? 'Entry fee (once)' : 'ค่าแรกเข้า (ครั้งเดียว)') . '</th><th scope="col">' . ($en ? 'Fee per semester' : 'ค่าเทอม/ภาคการศึกษาปกติ') . '</th><th scope="col">' . ($en ? 'Whole programme (approx.)' : 'ตลอดหลักสูตร (โดยประมาณ)') . '</th></tr></thead><tbody>';
+    // column names, also written on each cell (data-label): on a phone every row is shown as its own block of
+    // "name: figure" lines (pages.css .tu-mini), because the four columns do not fit a 375px screen
+    [$hMode, $hEntry, $hFee, $hTotal] = $en
+        ? ['Study mode', 'Entry fee (once)', 'Fee per semester', 'Whole programme (approx.)']
+        : ['รูปแบบการจัดการศึกษา', 'ค่าแรกเข้า (ครั้งเดียว)', 'ค่าเทอม/ภาคการศึกษาปกติ', 'ตลอดหลักสูตร (โดยประมาณ)'];
+    $feeHtml = '<div class="tu-mini-wrap"><table class="tu-mini"><thead><tr><th scope="col">' . $hMode . '</th><th scope="col">' . $hEntry . '</th><th scope="col">' . $hFee . '</th><th scope="col">' . $hTotal . '</th></tr></thead><tbody>';
     foreach ($feeRows as $r) {
         $per   = $r['fee_type'] === 'credit' ? ($en ? ' / credit' : ' / หน่วยกิต') : '';
         $where = ((int)$r['study_mode'] > 0 ? '<span class="tu-mode tu-mode-' . (int)$r['study_mode'] . '">' . e(tuitionModeName((int)$r['study_mode'], $lang)) . '</span>' : '')
                . ($r['schedule'] !== '' ? ((int)$r['study_mode'] > 0 ? '<br><small>' : '') . e($t($r['schedule'])) . ((int)$r['study_mode'] > 0 ? '</small>' : '') : ((int)$r['study_mode'] > 0 ? '' : '-'))
                . ($r['campus_id'] !== null ? '<br><small>' . ($en ? 'Only at ' : 'เฉพาะ') . e($t((string)$r['campus_name'])) . '</small>' : '');
-        if ($r['source'] === 'none') { $feeHtml .= '<tr><td>' . $where . '</td><td colspan="3">' . ($en ? 'No fee figures for this study mode yet' : 'ยังไม่มีอัตราค่าเทอมของรูปแบบนี้') . '</td></tr>'; continue; }
+        if ($r['source'] === 'none') { $feeHtml .= '<tr><td class="tu-mini-mode">' . $where . '</td><td colspan="3">' . ($en ? 'No fee figures for this study mode yet' : 'ยังไม่มีอัตราค่าเทอมของรูปแบบนี้') . '</td></tr>'; continue; }
         $two   = $r['term2'] !== null && $r['term2'] !== '' && (int)$r['term2'] !== (int)$r['term1'];
         $fee   = $two ? ($en ? 'Sem. 1: ' : 'ภาค 1: ') . $money($r['term1']) . '<br>' . ($en ? 'Sem. 2: ' : 'ภาค 2: ') . $money($r['term2']) : $money($r['term1']);
         $tot   = tuitionTotal($r);
-        $feeHtml .= '<tr><td>' . $where . '</td><td class="tu-num">' . $money($r['entry_fee']) . '</td><td class="tu-num">' . $fee . ($r['term1'] !== null ? $per : '')
-                  . ($r['summer'] !== null ? '<br><small>' . ($en ? 'Summer: ' : 'ภาคฤดูร้อน: ') . $money($r['summer']) . $per . '</small>' : '') . '</td><td class="tu-num tu-total">' . ($tot !== null ? number_format($tot) : '-') . '</td></tr>';
+        $feeHtml .= '<tr><td class="tu-mini-mode">' . $where . '</td><td class="tu-num" data-label="' . e($hEntry) . '"><span>' . $money($r['entry_fee']) . '</span></td><td class="tu-num" data-label="' . e($hFee) . '"><span>' . $fee . ($r['term1'] !== null ? $per : '')
+                  . ($r['summer'] !== null ? '<br><small>' . ($en ? 'Summer: ' : 'ภาคฤดูร้อน: ') . $money($r['summer']) . $per . '</small>' : '') . '</span></td><td class="tu-num tu-total" data-label="' . e($hTotal) . '"><span>' . ($tot !== null ? number_format($tot) : '-') . '</span></td></tr>';
     }
     $feeYear = tuitionCurrentYear();   // the fees shown are those of the current academic year
     $feeHtml .= '</tbody></table></div><p style="margin:8px 0 0;font-size:.85rem">' . ($feeYear !== '' ? ($en ? 'Academic year ' : 'ปีการศึกษา ') . e($feeYear) . ' · ' : '') . ($en ? 'Amounts in Thai baht. ' : 'หน่วย: บาท · ') . '<a href="' . BASE_URL . '/tuition.php?level=' . (int)$program['level_id'] . '&amp;lang=' . e($lang) . '">' . ($en ? 'Tuition fees of every programme' : 'ดูค่าเทอมทุกหลักสูตร') . ' &rarr;</a></p>';
@@ -197,7 +202,7 @@ $breadcrumbItems = [
 
     <div>
       <?php if ($program['image']): ?>
-      <img src="<?= UPLOAD_URL . '/' . e($program['image']) ?>" class="campus-hero-img reveal" style="margin-bottom:24px" alt="<?= e($displayName) ?>">
+      <img src="<?= UPLOAD_URL . '/' . e($program['image']) ?>" class="campus-hero-img program-cover reveal" style="margin-bottom:24px" alt="<?= e($displayName) ?>"<?= imgSizeAttrs($program['image']) ?>>
       <?php endif; ?>
 
       <?php if ($displayAbout): ?>

@@ -164,7 +164,13 @@ $cols = $en
   </div>
 
   <?php if ($levels): ?>
-  <nav class="tab-pills tu-levels" aria-label="<?= e($t('ระดับการศึกษา')) ?>">
+  <?php // phones: the levels as one dropdown (the pills below take over from 768px) — same links as the pills
+  $lvKeep = array_intersect_key($keep, ['ay' => 1, 'mode' => 1, 'campus' => 1]);
+  $ddItems = [['label' => $t('ทั้งหมด'), 'url' => '?' . http_build_query($lvKeep + ['lang' => $lang]), 'active' => $levelId === 0]];
+  foreach ($levels as $l) $ddItems[] = ['label' => $t($l['level_name']), 'url' => '?' . http_build_query(['level' => (int)$l['level_id']] + $lvKeep + ['lang' => $lang]), 'active' => (int)$l['level_id'] === $levelId];
+  echo tabDropdown($t('ระดับการศึกษา'), $ddItems, 'margin-bottom:16px');
+  ?>
+  <nav class="tab-pills tab-pills--collapse tu-levels" aria-label="<?= e($t('ระดับการศึกษา')) ?>">
     <a href="?<?= e(http_build_query(array_intersect_key($keep, ['ay' => 1, 'mode' => 1, 'campus' => 1]) + ['lang' => $lang])) ?>" class="tab-pill <?= $levelId === 0 ? 'is-active' : '' ?>"<?= $levelId === 0 ? ' aria-current="page"' : '' ?>><?= $t('ทั้งหมด') ?></a>
     <?php foreach ($levels as $l): ?>
     <a href="?<?= e(http_build_query(['level' => (int)$l['level_id']] + array_intersect_key($keep, ['ay' => 1, 'mode' => 1, 'campus' => 1]) + ['lang' => $lang])) ?>" class="tab-pill <?= (int)$l['level_id'] === $levelId ? 'is-active' : '' ?>"<?= (int)$l['level_id'] === $levelId ? ' aria-current="page"' : '' ?>><?= e($t($l['level_name'])) ?></a>
