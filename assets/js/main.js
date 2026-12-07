@@ -89,6 +89,68 @@ function initCopyLink() {
 /** Facebook: on phones hand the link to the system share sheet (Facebook's web
  *  sharer often drops the link and lands on the feed there); on desktop open
  *  the sharer in a small window. Without JS the plain <a href> still works. */
+// alumni.php ทำเนียบปีที่ผ่านมา ([data-year-switch]): the year buttons show one year at a time instead of
+// jumping down a long page. Starts on the year in the address (#y2567, so a shared link opens that year), else the newest.
+function initAlumniYears() {
+  const gallery = document.querySelector("[data-year-switch]");
+  if (!gallery) return;
+  const links = [...gallery.querySelectorAll('.alumni-years a[href^="#y"]')];
+  const years = [...gallery.querySelectorAll(".alumni-gyear")];
+  if (links.length < 2) return;
+  const show = (id) => {
+    years.forEach((y) => { y.hidden = y.id !== id; });
+    links.forEach((a) => {
+      const on = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("is-active", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  };
+  const fromHash = years.find((y) => "#" + y.id === location.hash);
+  show((fromHash || years[0]).id);
+  links.forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const id = a.getAttribute("href").slice(1);
+    show(id);
+    history.replaceState(null, "", "#" + id);
+  }));
+}
+
+// alumni-detail.php section bar (.alumni-tabs): sticks under the site header (whose real height goes into
+// --al-top, so the bar sits right below it at every width) and underlines the section being read.
+function initAlumniTabs() {
+  const bar = document.querySelector(".alumni-tabs");
+  if (!bar) return;
+  const header = document.querySelector(".site-header");
+  const links = [...bar.querySelectorAll('a[href^="#"]')];
+  const items = links.map((a) => [a, document.getElementById(a.getAttribute("href").slice(1))]).filter(([, s]) => s);
+  const setTop = () => { if (header) document.documentElement.style.setProperty("--al-top", header.getBoundingClientRect().height + "px"); };
+  let current = null;
+  const update = () => {
+    const rect = bar.getBoundingClientRect();
+    const stuck = rect.top <= (header ? header.getBoundingClientRect().bottom : 0) + 1;
+    const line = rect.bottom + 24;
+    let active = null;
+    if (stuck) for (const [a, sec] of items) if (sec.getBoundingClientRect().top <= line) active = a;
+    // at the very bottom the last section may be too short to reach the line: count it as read
+    if (stuck && items.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = items[items.length - 1][0];
+    if (active === current) return;
+    if (current) { current.classList.remove("is-active"); current.removeAttribute("aria-current"); }
+    current = active;
+    if (active) {
+      active.classList.add("is-active");
+      active.setAttribute("aria-current", "true");
+      const box = active.parentElement; // keep the active link visible when the bar scrolls sideways on a phone
+      box.scrollTo({ left: active.offsetLeft - (box.clientWidth - active.offsetWidth) / 2, behavior: "auto" });
+    }
+  };
+  setTop();
+  update();
+  // the header can change height after load (web font, wrapping): follow it
+  if (header && "ResizeObserver" in window) new ResizeObserver(setTop).observe(header);
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", () => { setTop(); update(); });
+}
+
 function initShareFacebook() {
   document.querySelectorAll('[data-share-facebook]').forEach((a) => {
     a.addEventListener('click', (e) => {
@@ -134,6 +196,8 @@ function boot() {
   initShareFacebook();
   // [data-print]: the browser print dialog (where "Save as PDF" is one of the printers)
   document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => window.print()));
+  initAlumniTabs();
+  initAlumniYears();
 }
 
 loaded.then(() => {

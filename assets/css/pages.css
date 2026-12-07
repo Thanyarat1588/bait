@@ -772,19 +772,22 @@ a.partner-tile:hover { border-color: var(--secondary); background: var(--surface
 .alumni-years { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .alumni-years a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--radius-full); border: 1.5px solid var(--border); background: var(--surface); color: var(--ink-soft); font-weight: 700; font-size: .9rem; }
 .alumni-years a:hover, .alumni-years a:focus-visible { text-decoration: none; border-color: var(--primary); color: var(--primary); }
+.alumni-years a.is-active { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
 .alumni-gyear { margin-bottom: 32px; scroll-margin-top: 90px; }
 .alumni-gyear h3 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; margin-bottom: 12px; color: var(--ink); }
 .alumni-gyear h3::before { content: ""; width: 4px; height: 1.1em; border-radius: 2px; background: var(--alumni-gold-line); }
 .alumni-gyear h3 small { font-weight: 400; font-size: .85rem; }
-.alumni-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-@media (min-width: 768px) { .alumni-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .alumni-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .alumni-thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* small cards so a big year stays short: 3 a row on phones, 4 / 5 / 6 from 768 / 1024 / 1280 */
+.alumni-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 768px) { .alumni-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+@media (min-width: 1024px) { .alumni-thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .alumni-thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .alumni-thumb { display: block; color: inherit; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); }
 .alumni-thumb:hover, .alumni-thumb:focus-visible { text-decoration: none; border-color: var(--primary); }
 .alumni-thumb img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: center top; }
-.alumni-thumb .alumni-noimg { font-size: 2rem; }
-.alumni-thumb__name { display: block; padding: 8px 10px; font-size: .84rem; font-weight: 600; line-height: 1.4; }
+.alumni-thumb .alumni-noimg { font-size: 1.6rem; }
+.alumni-thumb__name { display: block; padding: 6px 8px; font-size: .78rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+@media (min-width: 768px) { .alumni-thumb__name { padding: 8px 10px; font-size: .84rem; } }
 
 /* detail page */
 .alumni-hero { background: linear-gradient(180deg, var(--surface-soft), var(--surface)); border-bottom: 1px solid var(--border); padding: 16px 0 28px; }
@@ -812,13 +815,19 @@ a.partner-tile:hover { border-color: var(--secondary); background: var(--surface
 @media (min-width: 768px) { .alumni-positions li { padding-left: 12px; border-left: 3px solid var(--alumni-gold-line); } }
 .alumni-positions small { display: block; font-size: .86rem; font-weight: 400; color: var(--ink-soft); }
 
-.alumni-tabs { background: var(--surface); border-bottom: 1px solid var(--border); }
-.alumni-tabs .container { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+/* section bar: sticks under the site header while reading; --al-top is the header height, measured in main.js (fallback = the header heights at <768 / 768+) */
+.alumni-tabs { position: sticky; top: var(--al-top, 73px); z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+@media (min-width: 768px) { .alumni-tabs { top: var(--al-top, 125px); } }
+.alumni-tabs .container { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
 .alumni-tabs .container::-webkit-scrollbar { display: none; }
-.alumni-tabs a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; font-size: .92rem; font-weight: 600; color: var(--ink-soft); border-bottom: 3px solid transparent; white-space: nowrap; }
-.alumni-tabs a:hover, .alumni-tabs a:focus-visible { text-decoration: none; color: var(--primary); border-bottom-color: var(--primary); }
+/* centred; auto margins (not justify-content: center) so a bar wider than a phone still scrolls from its first link */
+.alumni-tabs a:first-child { margin-left: auto; }
+.alumni-tabs a:last-child { margin-right: auto; }
+@media (min-width: 768px) { .alumni-tabs .container { gap: 4px; } .alumni-tabs a { padding: 0 12px; font-size: .92rem; } }
+.alumni-tabs a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 48px; padding: 0 9px; font-size: .88rem; font-weight: 600; color: var(--ink-soft); border-bottom: 3px solid transparent; white-space: nowrap; }
+.alumni-tabs a:hover, .alumni-tabs a:focus-visible, .alumni-tabs a.is-active { text-decoration: none; color: var(--primary); border-bottom-color: var(--primary); }
 
-.alumni-sec { padding: 28px 0; scroll-margin-top: 96px; }
+.alumni-sec { padding: 28px 0; scroll-margin-top: calc(var(--al-top, 125px) + 49px); }   /* header + section bar (48px links + 1px border) */
 .alumni-sec + .alumni-sec { border-top: 1px solid var(--border); }
 .alumni-sec h2 { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; margin-bottom: 14px; color: var(--ink); }
 .alumni-sec h2::before { content: ""; width: 4px; height: 1.1em; border-radius: 2px; background: var(--alumni-gold-line); }

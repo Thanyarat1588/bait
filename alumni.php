@@ -2,7 +2,7 @@
 /**
  * BAIT - ศิษย์เก่า: ศิษย์เก่าดีเด่น (?type=outstanding) or บัณฑิตกิตติมศักดิ์ (?type=honorary), each its own page
  * (reached from the ศิษย์เก่า dropdown in the menu). The newest year is shown as large photo cards; earlier years
- * follow as a smaller gallery, one block per year. A card opens alumni-detail.php. Data: admin › ศิษย์เก่า.
+ * follow as a smaller gallery, one block per year; the year buttons show one year at a time (main.js; without JS every year shows). A card opens alumni-detail.php. Data: admin › ศิษย์เก่า.
  */
 
 require_once __DIR__ . '/config/database.php';
@@ -95,7 +95,7 @@ $initial = fn(array $p) => mb_substr(preg_replace('/^(นาย|นางสา�
   </div>
 
   <?php if ($olderYears): ?>
-  <section class="alumni-gallery" aria-labelledby="alumniGalleryHead">
+  <section class="alumni-gallery" aria-labelledby="alumniGalleryHead" data-year-switch>
     <h2 id="alumniGalleryHead"><?= $t('ทำเนียบปีที่ผ่านมา') ?></h2>
     <nav class="alumni-years" aria-label="<?= $t('เลือกปีการศึกษา') ?>">
       <?php foreach (array_keys($olderYears) as $y): ?><a href="#y<?= (int)$y ?>"><?= (int)$y ?></a><?php endforeach; ?>
