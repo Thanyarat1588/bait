@@ -61,6 +61,11 @@ $menu = [
     'staff-types' => ['icon' => 'bi-person-lines-fill',   'label' => 'ประเภทบุคลากร',     'url' => '/admin/modules/staff-types/index.php','role' => 'all'],
     'org-chart'   => ['icon' => 'bi-diagram-3-fill',      'label' => 'ผังโครงสร้างบุคลากร','url' => '/admin/modules/org-chart/index.php',  'role' => 'all'],
     'committee'   => ['icon' => 'bi-people-fill',         'label' => 'คณะกรรมการประจำคณะ','url' => '/admin/modules/committee/index.php',  'role' => 'all'],
+    'alumni'      => ['icon' => 'bi-award',               'label' => 'ศิษย์เก่า',          'url' => '/admin/modules/alumni/index.php?kind=outstanding', 'role' => 'all',
+        'children' => [
+            'alumni-outstanding' => ['icon' => 'bi-star',          'label' => 'ศิษย์เก่าดีเด่น',    'url' => '/admin/modules/alumni/index.php?kind=outstanding'],
+            'alumni-honorary'    => ['icon' => 'bi-mortarboard',   'label' => 'บัณฑิตกิตติมศักดิ์', 'url' => '/admin/modules/alumni/index.php?kind=honorary'],
+        ]],
     'student-counts' => ['icon' => 'bi-mortarboard-fill', 'label' => 'สถิตินักศึกษา',     'url' => '/admin/modules/student-counts/index.php', 'role' => 'all'],
     'staff-counts' => ['icon' => 'bi-people-fill',        'label' => 'สถิติบุคลากร',      'url' => '/admin/modules/staff-counts/index.php', 'role' => 'all'],
     'banners'     => ['icon' => 'bi-image',               'label' => 'แบนเนอร์',         'url' => '/admin/modules/banners/index.php',    'role' => 'all'],

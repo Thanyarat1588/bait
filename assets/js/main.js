@@ -132,6 +132,8 @@ function boot() {
   run('initMarquee');
   initCopyLink();
   initShareFacebook();
+  // [data-print]: the browser print dialog (where "Save as PDF" is one of the printers)
+  document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => window.print()));
 }
 
 loaded.then(() => {

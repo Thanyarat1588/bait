@@ -2382,3 +2382,49 @@ function staffUnits(): array {
         return [];
     }
 }
+
+// ============================================================
+// ALUMNI (ศิษย์เก่าดีเด่น / บัณฑิตกิตติมศักดิ์) — database/migration_alumni.sql
+// ============================================================
+/** True once database/migration_alumni.sql created the alumni tables. */
+function hasAlumni(): bool {
+    static $has = null;
+    if ($has === null) {
+        try { $has = (bool)Database::getInstance()->fetchOne("SHOW TABLES LIKE 'alumni_photos'"); } catch (Throwable $e) { $has = false; }
+    }
+    return $has;
+}
+
+/** The two kinds, each with its own page (alumni.php?type=...) and its own admin menu. */
+function alumniKinds(): array {
+    return [
+        'outstanding' => ['label' => 'ศิษย์เก่าดีเด่น',    'year_label' => 'ปีที่ได้รับการยกย่อง', 'degree_label' => 'วุฒิการศึกษาที่จบจากคณะ'],
+        'honorary'    => ['label' => 'บัณฑิตกิตติมศักดิ์', 'year_label' => 'ปีการศึกษาที่ได้รับปริญญา', 'degree_label' => 'ปริญญากิตติมศักดิ์ที่ได้รับ'],
+    ];
+}
+
+/** Attach 'positions' ([['position'=>, 'organization'=>], ...] in order) to each alumni row. */
+function alumniAttachPositions(array $rows): array {
+    if (!$rows) return $rows;
+    $ids = array_map(fn($r) => (int)$r['alumni_id'], $rows);
+    $by  = [];
+    foreach (Database::getInstance()->fetchAll(
+        'SELECT alumni_id, position, organization FROM alumni_positions WHERE alumni_id IN (' . implode(',', $ids) . ') ORDER BY sort_order, position_id'
+    ) as $p) $by[(int)$p['alumni_id']][] = ['position' => $p['position'], 'organization' => $p['organization']];
+    foreach ($rows as &$r) $r['positions'] = $by[(int)$r['alumni_id']] ?? [];
+    return $rows;
+}
+
+/** Everyone of one kind, newest year first, then the admin's order. Public pages see only the published ones. */
+function alumniList(string $kind, bool $forPublic = true): array {
+    if (!hasAlumni()) return [];
+    try {
+        return alumniAttachPositions(Database::getInstance()->fetchAll(
+            'SELECT * FROM alumni WHERE kind = ?' . ($forPublic ? ' AND is_active = 1' : '') . ' ORDER BY award_year DESC, display_order ASC, alumni_id ASC',
+            [$kind]
+        ));
+    } catch (Throwable $e) {
+        error_log('BAIT: alumniList: ' . $e->getMessage());
+        return [];
+    }
+}

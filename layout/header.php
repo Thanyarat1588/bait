@@ -311,6 +311,16 @@ require_once BASE_PATH . '/includes/asset-version.php';
           </div>
         </li>
 
+        <li class="has-mega">
+          <a class="nav-link" href="#" <?= $activePage === 'alumni' ? 'aria-current="page"' : '' ?>><?= $t('ศิษย์เก่า') ?> <?= icon('chevron-down', 'icon-sm') ?></a>
+          <div class="mega-menu mega-menu--info">
+            <div class="mega-col">
+              <a href="<?= BASE_URL ?>/alumni.php?type=outstanding&lang=<?= e($lang) ?>" <?= ($activeSubPage ?? '') === 'alumni-outstanding' ? 'aria-current="page"' : '' ?>><?= icon('award', 'icon-sm') ?> <?= $t('ศิษย์เก่าดีเด่น') ?></a>
+              <a href="<?= BASE_URL ?>/alumni.php?type=honorary&lang=<?= e($lang) ?>" <?= ($activeSubPage ?? '') === 'alumni-honorary' ? 'aria-current="page"' : '' ?>><?= icon('graduation-cap', 'icon-sm') ?> <?= $t('บัณฑิตกิตติมศักดิ์') ?></a>
+            </div>
+          </div>
+        </li>
+
         <li><a class="nav-link" href="<?= BASE_URL ?>/ebidding.php?lang=<?= e($lang) ?>" <?= $activePage === 'ebidding' ? 'aria-current="page"' : '' ?>>E-Bidding</a></li>
         <li><a class="nav-link" href="<?= BASE_URL ?>/contact.php?lang=<?= e($lang) ?>" <?= $activePage === 'contact' ? 'aria-current="page"' : '' ?>><?= $t('ติดต่อ') ?></a></li>
       </ul>
@@ -410,6 +420,15 @@ require_once BASE_PATH . '/includes/asset-version.php';
         <div class="mega-col">
           <a href="<?= BASE_URL ?>/info.php?audience=student&lang=<?= e($lang) ?>"><?= icon('graduation-cap', 'icon-sm') ?> <?= $t('นักศึกษา') ?></a>
           <a href="<?= BASE_URL ?>/info.php?audience=staff&lang=<?= e($lang) ?>"><?= icon('users', 'icon-sm') ?> <?= $t('บุคลากร') ?></a>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details class="offcanvas-accordion">
+        <summary><?= $t('ศิษย์เก่า') ?> <?= icon('chevron-down', 'icon-sm') ?></summary>
+        <div class="mega-col">
+          <a href="<?= BASE_URL ?>/alumni.php?type=outstanding&lang=<?= e($lang) ?>"><?= icon('award', 'icon-sm') ?> <?= $t('ศิษย์เก่าดีเด่น') ?></a>
+          <a href="<?= BASE_URL ?>/alumni.php?type=honorary&lang=<?= e($lang) ?>"><?= icon('graduation-cap', 'icon-sm') ?> <?= $t('บัณฑิตกิตติมศักดิ์') ?></a>
         </div>
       </details>
     </li>
